@@ -1,0 +1,107 @@
+<!DOCTYPE html>
+<html lang="ko">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <title>복습용 계산기</title>
+  <style>
+    .calculator {
+        margin: auto;
+        width: 250px;
+    }
+    .display {
+        background-color: white;
+        border: 1px solid gray;
+        text-align: right;
+        font-size: 20px;
+        padding: 10px;
+    }
+    .buttons {
+        display: grid;
+        grid-template-columns: repeat(4, 1fr);
+        gap: 5px;
+        width: 250px;
+        margin: auto;
+    }
+    .C {
+        color: red;
+    }
+  </style>
+</head>
+<body>
+  <div class="calculator">
+    <div class="display">0</div>
+  </div>
+  <div class="buttons">
+    <button>1</button>
+    <button>2</button>
+    <button>3</button>
+    <button>+</button>
+    <button>4</button>
+    <button>5</button>
+    <button>6</button>
+    <button>-</button>
+    <button>7</button>
+    <button>8</button>
+    <button>9</button>
+    <button>*</button>
+    <button class="C">C</button>
+    <button>0</button>
+    <button>=</button>
+    <button>/</button>
+  </div>
+  <script>
+    const buttons = document.querySelectorAll(".buttons button")
+    const display = document.querySelector(".display")
+
+    let firstNumber = ""
+    let operator = ""
+    let secondNumber = ""
+
+    buttons.forEach(function(button){
+        button.addEventListener("click", function(){
+            if(button.textContent === "C"){
+            display.textContent = 0
+        firstNumber = ""
+        operator = ""
+        secondNumber = ""
+        return
+            }
+            if("0123456789".includes(button.textContent)){
+                if (operator === ""){
+                    firstNumber += button.textContent
+                    display.textContent = firstNumber
+                }
+                else{
+                    secondNumber += button.textContent
+                    display.textContent = firstNumber + operator + secondNumber
+                }
+            }
+            else if ("+-*/".includes(button.textContent)){
+                if (firstNumber === "") return
+                operator = button.textContent
+                display.textContent = firstNumber + operator
+            }
+            else if (button.textContent === "="){
+                if (firstNumber === "" || operator === "" || secondNumber === ""){
+                return
+            }
+                let result = "0"
+            if (operator === "+")
+            result = Number(firstNumber) + Number(secondNumber)
+            if (operator === "-")
+            result = Number(firstNumber) - Number(secondNumber)
+            if (operator === "*")
+            result = Number(firstNumber) * Number(secondNumber)
+            if (operator === "/")
+            result = Number(firstNumber) / Number(secondNumber)
+        
+            display.textContent = result
+        }
+            
+})
+    })
+
+  </script>
+</body>
+</html>
